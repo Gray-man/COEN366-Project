@@ -37,5 +37,26 @@
                 "ALL"
             ]
         ]
+    },
+    "DemoPublisher": {
+        "role": "PUBLISHER",
+        "ip": "127.0.0.1",
+        "udp_port": 7011,
+        "tcp_port": 6111,
+        "subscriptions": [],
+        "messages_sent": 5
+    },
+    "DemoSubscriber": {
+        "role": "SUBSCRIBER",
+        "ip": "127.0.0.1",
+        "udp_port": 7012,
+        "tcp_port": 6112,
+        "subscriptions": [
+            [
+                "HALL",
+                "FIRE"
+            ]
+        ],
+        "messages_sent": 22
     }
 }
