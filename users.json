@@ -1,1 +1,36 @@
-{}
+{
+    "BEN": {
+        "role": "BOTH",
+        "ip": "127.0.0.1",
+        "udp_port": 7007,
+        "tcp_port": 7008,
+        "subscriptions": [
+            [
+                "HALL",
+                "FIRE"
+            ],
+            [
+                "ALL",
+                "WEATHER"
+            ],
+            [
+                "LOYOLA",
+                "ALL"
+            ]
+        ],
+        "messages_sent": 8
+    },
+    "KIERAN": {
+        "role": "SUBSCRIBER",
+        "ip": "127.0.0.1",
+        "udp_port": 7017,
+        "tcp_port": 7018,
+        "subscriptions": [
+            [
+                "ALL",
+                "ALL"
+            ]
+        ],
+        "messages_sent": 4
+    }
+}

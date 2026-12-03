@@ -1,10 +1,11 @@
-
 import socket
 import ipaddress
 import json
 import os
 import threading
 import time
+import shlex
+
 
 # Server configuration
 SERVER_IP = "127.0.0.1"
@@ -145,8 +146,8 @@ def matches_subscription(user_subscriptions, location, category):
     return False
 
 def handle_message(message, address):
-    parts = message.split()
-
+    parts = shlex.split(message)
+    
     if len(parts) < 2:
         response = "Invalid_Message_Format"
 
@@ -466,8 +467,8 @@ def distribute_updates(incident_id):
             incident_id + " " +
             str(incident["version"]) + " " +
             incident["severity"] + " " +
-            incident["title"] + " " +
-            incident["description"]
+            shlex.quote(incident["title"]) + " " +
+            shlex.quote(incident["description"])
         )
 
         client_address = (user["ip"], user["udp_port"])
@@ -568,8 +569,8 @@ def distribute_alert(incident_id):
                 incident["category"] + " " +
                 incident["location"] + " " +
                 incident["severity"] + " " +
-                incident["title"] + " " +
-                incident["description"] + " " +
+                shlex.quote(incident["title"]) + " " +
+                shlex.quote(incident["description"]) + " " +
                 incident["attachment"]
             )
 
@@ -878,8 +879,8 @@ def get_active_alerts(message,address):
             incident["location"] + " " +
             incident["severity"] + " " +
             incident["status"] + " " +
-            incident["title"] + " " +
-            incident["description"] + " " +
+            shlex.quote(incident["title"]) + " " +
+            shlex.quote(incident["description"]) + " " +
             incident["attachment"]
         )
         records.append(record)

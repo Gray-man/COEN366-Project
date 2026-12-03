@@ -1,0 +1,9 @@
+{
+    "role": "BOTH",
+    "ip": "127.0.0.1",
+    "tcp_port": 7008,
+    "attachments": {
+        "INC001": "None",
+        "INC002": "download.jfif"
+    }
+}
