@@ -1,6 +1,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
+from email.mime import message
 import itertools
 import json
 import os
@@ -8,13 +9,14 @@ import queue
 import random
 import socket
 import threading
+import shlex
 from attachments import AttachmentServer, download_attachment, valid_file_name # For Feature 2.9: TCP listener, download function, filename check
 
 SERVER_IP = "127.0.0.1"
 SERVER_PORT = 5000
 SERVER_TCP_PORT = 6000
 CLIENT_IP = "127.0.0.1"
-CLIENT_PORT = 7007
+CLIENT_PORT = 7017
 
 # Feature 2.5: packet-loss simulation for testing. The fraction (0 to 1) of
 # ALERT_ACK messages this client "loses" instead of sending.
@@ -57,7 +59,7 @@ def request(client, command, number, arguments):
     while not replies.empty():
         print("Late reply:", replies.get_nowait())
 
-    message = " ".join([command, str(number), *arguments])
+    message = " ".join([command, str(number), *(shlex.quote(arg) for arg in arguments)])
     client.sendto(message.encode("utf-8"), (SERVER_IP, SERVER_PORT))
     try:
         reply = replies.get(timeout=5) # 5 seconds timeout for the server to respond
@@ -84,9 +86,8 @@ def send_alert_ack(client, request_number, incident_id, version):
 
 
 def handle_notification(client, message):
-    fields = message.split()
+    fields = shlex.split(message)
     kind = fields[0]
-
     if kind == "ALERT" and len(fields) >= 10:
         # ALERT RQ# Incident_ID Version Category Location Severity Title Description Attachment
         needs_ack = fields[6] == "CRITICAL"
@@ -166,7 +167,7 @@ def get_active_alerts(number, name):
 
                 # Read exactly Number_Alerts record lines
                 for _ in range(int(header[2])):
-                    record = incoming.readline().split()
+                    record = shlex.split(incoming.readline())
                     if len(record) != 9:
                         print("Malformed record:", " ".join(record))
                         continue
@@ -278,7 +279,7 @@ def main():
                 get_active_alerts(next(rq_numbers), session["name"])
 
             while True:
-                fields = input("Please enter a command from the menu (or HELP to show menu again): ").split()
+                fields = shlex.split(input("Please enter a command from the menu (or HELP to show menu again): "))
                 if not fields:
                     continue
                 command, *arguments = fields # Separate the command from its arguments (1st word in 'command', the rest in 'arguments')

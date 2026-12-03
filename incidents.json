@@ -1,1 +1,42 @@
-{}
+{
+    "INC001": {
+        "publisher": "BEN",
+        "category": "FIRE",
+        "location": "JMSB",
+        "severity": "CRITICAL",
+        "title": "Fire in cafeteria",
+        "description": "There is a fire in the cafeteria due to a burning pizza",
+        "attachment": "None",
+        "version": 1,
+        "status": "ACTIVE"
+    },
+    "INC002": {
+        "publisher": "BEN",
+        "category": "WEATHER",
+        "location": "LOYOLA",
+        "severity": "CRITICAL",
+        "title": "Big Ice Storm",
+        "description": "Giant ice storm has hit the loyola campus",
+        "attachment": "download.jfif",
+        "version": 1,
+        "status": "ACTIVE",
+        "deliveries": {
+            "1": {
+                "BEN": {
+                    "type": "ALERT",
+                    "rq": "1",
+                    "status": "CONFIRMED",
+                    "attempts": 1,
+                    "message": "ALERT 1 INC002 1 WEATHER LOYOLA CRITICAL 'Big Ice Storm' 'Giant ice storm has hit the loyola campus' download.jfif"
+                },
+                "KIERAN": {
+                    "type": "ALERT",
+                    "rq": "2",
+                    "status": "CONFIRMED",
+                    "attempts": 1,
+                    "message": "ALERT 2 INC002 1 WEATHER LOYOLA CRITICAL 'Big Ice Storm' 'Giant ice storm has hit the loyola campus' download.jfif"
+                }
+            }
+        }
+    }
+}
