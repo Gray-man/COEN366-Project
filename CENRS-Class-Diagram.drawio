@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cenrs-uml" name="Class Diagram">
+    <mxGraphModel dx="1581" dy="1262" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" parent="1" style="swimlane;horizontal=1;startSize=46;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#000000;swimlaneFillColor=#ffffff;strokeColor=#000000;fontColor=#ffffff;fontSize=13;collapsible=0;" value="«module»&lt;br/&gt;&lt;b&gt;client.py&lt;/b&gt;" vertex="1">
+          <mxGeometry height="185" width="330" x="50" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="client-body" parent="client" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=none;strokeColor=none;fontColor=#000000;fontSize=13;connectable=0;" value="&lt;div style=&quot;padding:8px;line-height:1.45&quot;&gt;+ main()&lt;br/&gt;+ request(client, command, number, arguments)&lt;br/&gt;+ receive_loop(client, stop)&lt;br/&gt;+ handle_notification(client, message)&lt;br/&gt;+ get_active_alerts(number, name)&lt;br/&gt;+ save_client_state(name, role, publisher)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="139" width="330" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="server" parent="1" style="swimlane;horizontal=1;startSize=46;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#000000;swimlaneFillColor=#ffffff;strokeColor=#000000;fontColor=#ffffff;fontSize=13;collapsible=0;" value="«module»&lt;br/&gt;&lt;b&gt;server.py&lt;/b&gt;" vertex="1">
+          <mxGeometry height="342" width="325" x="500" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="server-body" parent="server" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=none;strokeColor=none;fontColor=#000000;fontSize=13;connectable=0;" value="&lt;div style=&quot;padding:8px;line-height:1.45&quot;&gt;users: dict&lt;br/&gt;incidents: dict&lt;br/&gt;pending_acks: dict&lt;br/&gt;──────────&lt;br/&gt;+ register_client(message, address)&lt;br/&gt;+ subscribe_client(message, address)&lt;br/&gt;+ publish_alert(message, address)&lt;br/&gt;+ update_incident(message, address)&lt;br/&gt;+ close_alert(message, address)&lt;br/&gt;+ handle_alert_ack(message, address)&lt;br/&gt;+ status_report(message, address)&lt;br/&gt;+ get_attachment_source(message, address)&lt;br/&gt;+ get_active_alerts(message, address)&lt;br/&gt;+ save_users() / save_incidents()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="296" width="325" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="attach" parent="1" style="swimlane;horizontal=1;startSize=46;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#000000;swimlaneFillColor=#ffffff;strokeColor=#000000;fontColor=#ffffff;fontSize=13;collapsible=0;" value="«module»&lt;br/&gt;&lt;b&gt;attachments.py&lt;/b&gt;" vertex="1">
+          <mxGeometry height="155" width="355" x="940" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="attach-body" parent="attach" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=none;strokeColor=none;fontColor=#000000;fontSize=13;connectable=0;" value="&lt;div style=&quot;padding:8px;line-height:1.45&quot;&gt;+ download_attachment(endpoint, rq, subscriber, incident, name)&lt;br/&gt;+ valid_file_name(name)&lt;br/&gt;+ read_header(stream) / write_header(stream, message)&lt;br/&gt;+ file_chunks(stream, size)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="109" width="355" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="as" parent="1" style="swimlane;horizontal=1;startSize=29;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#000000;swimlaneFillColor=#ffffff;strokeColor=#000000;fontColor=#ffffff;fontSize=13;collapsible=0;" value="&lt;b&gt;AttachmentServer&lt;/b&gt;" vertex="1">
+          <mxGeometry height="216" width="330" x="50" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="as-body" parent="as" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=none;strokeColor=none;fontColor=#000000;fontSize=13;connectable=0;" value="&lt;div style=&quot;padding:8px;line-height:1.45&quot;&gt;+ daemon_threads: bool&lt;br/&gt;+ directory: Path&lt;br/&gt;+ attachments: dict[str, str]&lt;br/&gt;+ attachments_lock: Lock&lt;br/&gt;──────────&lt;br/&gt;+ __init__(address)&lt;br/&gt;+ start()&lt;br/&gt;+ stop()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="187" width="330" y="29" as="geometry" />
+        </mxCell>
+        <mxCell id="ah" parent="1" style="swimlane;horizontal=1;startSize=29;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#000000;swimlaneFillColor=#ffffff;strokeColor=#000000;fontColor=#ffffff;fontSize=13;collapsible=0;" value="&lt;b&gt;AttachmentHandler&lt;/b&gt;" vertex="1">
+          <mxGeometry height="66" width="330" x="50" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="ah-body" parent="ah" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=none;strokeColor=none;fontColor=#000000;fontSize=13;connectable=0;" value="&lt;div style=&quot;padding:8px;line-height:1.45&quot;&gt;+ handle()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="37" width="330" y="29" as="geometry" />
+        </mxCell>
+        <mxCell id="tcp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontSize=13;" value="«Python standard library»&lt;br/&gt;&lt;b&gt;socketserver.ThreadingTCPServer&lt;/b&gt;" vertex="1">
+          <mxGeometry height="52" width="330" x="50" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="stream" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontSize=13;" value="«Python standard library»&lt;br/&gt;&lt;b&gt;socketserver.StreamRequestHandler&lt;/b&gt;" vertex="1">
+          <mxGeometry height="52" width="350" x="470" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="user" parent="1" style="swimlane;horizontal=1;startSize=46;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#000000;swimlaneFillColor=#ffffff;strokeColor=#000000;fontColor=#ffffff;fontSize=13;collapsible=0;" value="«dictionary record»&lt;br/&gt;&lt;b&gt;User record&lt;/b&gt;" vertex="1">
+          <mxGeometry height="202" width="250" x="475" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="user-body" parent="user" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=none;strokeColor=none;fontColor=#000000;fontSize=13;connectable=0;" value="&lt;div style=&quot;padding:8px;line-height:1.45&quot;&gt;key: username&lt;br/&gt;role: str&lt;br/&gt;ip: str&lt;br/&gt;udp_port: int&lt;br/&gt;tcp_port: int&lt;br/&gt;subscriptions: list&lt;br/&gt;messages_sent: int&lt;/div&gt;" vertex="1">
+          <mxGeometry height="156" width="250" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="incident" parent="1" style="swimlane;horizontal=1;startSize=46;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#000000;swimlaneFillColor=#ffffff;strokeColor=#000000;fontColor=#ffffff;fontSize=13;collapsible=0;" value="«dictionary record»&lt;br/&gt;&lt;b&gt;Incident record&lt;/b&gt;" vertex="1">
+          <mxGeometry height="222" width="395" x="900" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="incident-body" parent="incident" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=none;strokeColor=none;fontColor=#000000;fontSize=13;connectable=0;" value="&lt;div style=&quot;padding:8px;line-height:1.45&quot;&gt;key: incident ID&lt;br/&gt;publisher: str&lt;br/&gt;category / location / severity: str&lt;br/&gt;title / description / attachment: str&lt;br/&gt;version: int&lt;br/&gt;status: str&lt;br/&gt;status_reports: dict[name, status]&lt;br/&gt;deliveries: dict[version, dict[name, record]]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="176" width="395" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="del" parent="1" style="swimlane;horizontal=1;startSize=46;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#000000;swimlaneFillColor=#ffffff;strokeColor=#000000;fontColor=#ffffff;fontSize=13;collapsible=0;" value="«dictionary record»&lt;br/&gt;&lt;b&gt;Delivery record&lt;/b&gt;" vertex="1">
+          <mxGeometry height="161" width="395" x="900" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="del-body" parent="del" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=none;strokeColor=none;fontColor=#000000;fontSize=13;connectable=0;" value="&lt;div style=&quot;padding:8px;line-height:1.45&quot;&gt;type: str&lt;br/&gt;rq: int&lt;br/&gt;status: str&lt;br/&gt;attempts: int&lt;br/&gt;message: str (optional)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="395" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;fontColor=#000000;strokeColor=#000000;dashed=1;endArrow=open;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="server" value="UDP commands&lt;div&gt;and TCP sync&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.0176" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;fontColor=#000000;strokeColor=#000000;dashed=1;endArrow=open;exitX=0.5;exitY=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="attach" value="imports download and validation functions">
+          <mxGeometry relative="1" x="0.0277" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="105" />
+              <mxPoint x="1117.5" y="105" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;fontColor=#000000;strokeColor=#000000;dashed=1;endArrow=open;" target="as" value="starts / stops">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="as" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;fontColor=#000000;strokeColor=#000000;dashed=1;endArrow=open;" target="ah" value="creates per connection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="as" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;fontColor=#000000;strokeColor=#000000;endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;" target="tcp" value="">
+          <mxGeometry relative="1" x="0.0642" as="geometry">
+            <Array as="points">
+              <mxPoint x="25" y="553" />
+              <mxPoint x="25" y="986" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="ah" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;fontColor=#000000;strokeColor=#000000;endArrow=block;endFill=0;exitX=0.5;exitY=1;entryX=0.4;entryY=0;exitDx=0;exitDy=0;" target="stream" value="">
+          <mxGeometry relative="1" x="0.2008" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="server" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;fontColor=#000000;strokeColor=#000000;dashed=1;endArrow=open;" target="user" value="persists in users.json">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="server" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;fontColor=#000000;strokeColor=#000000;dashed=1;endArrow=open;entryX=0.5;entryY=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" target="incident" value="persists in incidents.json">
+          <mxGeometry relative="1" x="-0.2944" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="830" y="410" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="incident" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;fontColor=#000000;strokeColor=#000000;startArrow=diamond;startFill=1;endArrow=none;" target="del" value="0..* per incident">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="incident" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;fontColor=#000000;strokeColor=#000000;endArrow=open;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="user" value="references&lt;div&gt;publisher name&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.028" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;html=1;align=left;fontSize=26;fontStyle=1;fontColor=#000000;" value="CENRS UML Class Diagram" vertex="1">
+          <mxGeometry height="35" width="650" x="50" y="25" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
